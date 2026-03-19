@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "div",
+  "style": {
+    "display": "inline-flex",
+    "padding": "4px 10px",
+    "border-radius": "999px",
+    "font-weight": "600",
+    "background-color": "#E8F6FB",
+    "color": "#0C6578"
+  },
+  "txtContent": "@currentField"
+}

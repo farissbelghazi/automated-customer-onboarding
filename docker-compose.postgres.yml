@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  onboarding-db:
+    image: postgres:16-alpine
+    container_name: onboarding-db
+    environment:
+      POSTGRES_DB: onboarding
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - onboarding-postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  onboarding-app:
+    build: .
+    container_name: onboarding-app
+    depends_on:
+      - onboarding-db
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      STORE_BACKEND: postgres
+      DATABASE_URL: postgres://postgres:postgres@onboarding-db:5432/onboarding
+      PGSSLMODE: disable
+      WEBHOOK_SHARED_SECRET: change-me
+      APP_BASE_URL: http://localhost:3000
+    restart: unless-stopped
+
+volumes:
+  onboarding-postgres-data:

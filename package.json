@@ -1,0 +1,15 @@
+{
+  "name": "automated-customer-onboarding",
+  "version": "1.0.0",
+  "description": "Zero-dependency onboarding workflow service for customer implementation cases.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "node src/demo.js",
+    "test": "node test/run-tests.js",
+    "migrate:sqlite": "node scripts/migrate-to-sqlite.js"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}

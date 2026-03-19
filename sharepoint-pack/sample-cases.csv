@@ -1,0 +1,4 @@
+CaseID,CustomerName,CustomerCode,Status,CurrentPhase,RiskLevel,ProgressPercent,InferredProgress,Gate1ChecklistReceived,Gate2DataVerified,Gate3InternalComplete,Gate4CustomerApproved
+ONB-000001,Atlas Retail,ATL-001,WAITING_CUSTOMER_CHECKLIST,CHECKLIST,GREEN,10,Monitoring,No,No,No,No
+ONB-000002,Northwind Foods,NWF-221,CUSTOMER_DATA_VERIFICATION,VERIFICATION,AMBER,24,Monitoring,Yes,No,No,No
+ONB-000003,Blue Ocean Pharma,BOP-310,GO_LIVE_MONITORING,GO_LIVE,RED,82,Running Late,Yes,Yes,Yes,Yes

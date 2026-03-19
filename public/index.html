@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Onboarding</title>
+    <meta name="theme-color" content="#12304a" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell-layout">
+      <aside class="nav-rail">
+        <div class="nav-brand">CO</div>
+        <button id="navOverviewBtn" class="nav-item nav-item-active" type="button">Overview</button>
+        <button id="navCreateBtn" class="nav-item" type="button">New Case</button>
+        <button id="navCurrentCaseBtn" class="nav-item" type="button">Current Case</button>
+        <button id="navInboxBtn" class="nav-item" type="button">Inbox</button>
+      </aside>
+
+      <div class="app-shell">
+        <header class="app-header">
+          <div>
+            <p class="eyebrow">Customer Onboarding</p>
+            <h1>Customer Onboarding</h1>
+          </div>
+          <div class="header-actions">
+            <div id="statusBanner" class="status-banner">
+              <span class="status-dot"></span>
+              <span>API connected</span>
+            </div>
+            <button id="installAppBtn" class="button button-secondary hidden" type="button">Install App</button>
+            <button id="newCaseBtn" class="button">New Case</button>
+            <button id="refreshBtn" class="button button-secondary">Refresh</button>
+          </div>
+        </header>
+
+        <section id="overviewView" class="view">
+        <section class="dashboard-strip">
+          <article class="metric-card">
+            <p>Total Cases</p>
+            <strong id="metricTotalCases">0</strong>
+            <span id="metricInProgress">0 active cases</span>
+          </article>
+          <article class="metric-card metric-wide">
+            <p>Cases by Status</p>
+            <div id="statusRecapBar" class="recap-bar"></div>
+            <div id="statusRecapLegend" class="recap-legend"></div>
+          </article>
+          <article class="metric-card">
+            <p>Project Health</p>
+            <div id="healthRecap" class="health-list"></div>
+          </article>
+          <article class="metric-card">
+            <p>Go-Live Outlook</p>
+            <strong id="metricAvgProgress">0%</strong>
+            <span id="metricReadyForGoLive">0 ready for go-live</span>
+          </article>
+        </section>
+
+        <section class="dashboard-strip dashboard-strip-secondary">
+          <article class="metric-card">
+            <p>Gate Completion</p>
+            <div id="gateRecap" class="kpi-stack"></div>
+          </article>
+          <article class="metric-card">
+            <p>Cases by Phase</p>
+            <div id="phaseRecap" class="kpi-stack"></div>
+          </article>
+          <article class="metric-card">
+            <p>Delivery Signals</p>
+            <div id="deliveryRecap" class="delivery-grid"></div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Case Overview</h2>
+            <div class="panel-inline">
+              <label>
+                Search
+                <input id="caseFilterSearch" placeholder="Case ID or customer" />
+              </label>
+              <label>
+                Status
+                <select id="caseFilterStatus">
+                  <option value="">All</option>
+                </select>
+              </label>
+              <label>
+                Health
+                <select id="caseFilterHealth">
+                  <option value="">All</option>
+                  <option value="Ahead of Plan">Ahead of Plan</option>
+                  <option value="On Track">On Track</option>
+                  <option value="Monitoring">Monitoring</option>
+                  <option value="Running Late">Running Late</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="list-table">
+              <thead>
+                <tr>
+                  <th><button class="sort-button" data-table="cases" data-column="customerName">Case</button></th>
+                  <th><button class="sort-button" data-table="cases" data-column="status">Status</button></th>
+                  <th><button class="sort-button" data-table="cases" data-column="currentPhase">Current Phases</button></th>
+                  <th><button class="sort-button" data-table="cases" data-column="progressPercent">Progress</button></th>
+                  <th><button class="sort-button" data-table="cases" data-column="phaseProgress">Phase Path</button></th>
+                  <th><button class="sort-button" data-table="cases" data-column="targetGoLiveDate">Due Date</button></th>
+                  <th><button class="sort-button" data-table="cases" data-column="inferredProgress">Inferred Progress</button></th>
+                </tr>
+              </thead>
+              <tbody id="caseOverviewBody"></tbody>
+            </table>
+          </div>
+        </section>
+        </section>
+
+        <section id="createView" class="view hidden">
+        <div class="create-layout">
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Create New Onboarding Case</h2>
+            </div>
+            <form id="createCaseForm" class="form-grid">
+              <label>
+                Customer name
+                <input name="customerName" required placeholder="Atlas Retail" />
+              </label>
+              <label>
+                Customer code
+                <input name="customerCode" placeholder="ATL-001" />
+              </label>
+              <label>
+                Target go-live date
+                <input name="targetGoLiveDate" type="date" />
+              </label>
+              <label>
+                Onboarding owner
+                <input name="onboardingOwner" placeholder="Fatima" />
+              </label>
+              <label>
+                Commercial owner
+                <input name="commercial" placeholder="Salma" />
+              </label>
+              <label>
+                IMPAT owner
+                <input name="impat" placeholder="Nadia" />
+              </label>
+              <label>
+                Ops owner
+                <input name="ops" placeholder="Karim" />
+              </label>
+              <label>
+                Billing owner
+                <input name="billing" placeholder="Rania" />
+              </label>
+              <label>
+                IT owner
+                <input name="it" placeholder="Imad" />
+              </label>
+              <div class="form-actions">
+                <button type="button" id="cancelCreateBtn" class="button button-secondary">Back</button>
+                <button type="submit" class="button">Create case</button>
+              </div>
+            </form>
+          </section>
+          <aside class="panel side-note">
+            <div class="panel-header">
+              <h2>What Happens Next</h2>
+            </div>
+            <div class="panel-body">
+              <p>The case is created in `WAITING_CUSTOMER_CHECKLIST`.</p>
+              <p>You then enter the case workspace, where each onboarding phase is visible and tasks are grouped phase by phase.</p>
+              <p>From there you can submit the checklist, progress tasks, approve the pack, start go-live, and log issues.</p>
+            </div>
+          </aside>
+        </div>
+        </section>
+
+        <section id="caseView" class="view hidden">
+        <div class="workspace-header">
+          <div class="workspace-title">
+            <button id="backToOverviewBtn" class="button button-secondary">Back to Overview</button>
+            <div>
+              <p class="eyebrow">Case Workspace</p>
+              <h2 id="caseWorkspaceTitle">No case selected</h2>
+              <p id="caseWorkspaceSubtitle" class="muted"></p>
+            </div>
+          </div>
+          <div class="workspace-meta">
+            <span id="workspaceStatusPill" class="pill pill-neutral">Status</span>
+            <span id="workspaceHealthPill" class="pill pill-neutral">Health</span>
+          </div>
+        </div>
+
+        <section class="case-summary-grid">
+          <article class="summary-panel">
+            <span class="summary-label">Current phases</span>
+            <div id="workspaceCurrentPhases" class="badge-row"></div>
+          </article>
+          <article class="summary-panel">
+            <span class="summary-label">Progress</span>
+            <div id="workspaceProgressBar"></div>
+          </article>
+          <article class="summary-panel">
+            <span class="summary-label">Phase path</span>
+            <div id="workspacePhaseTrack"></div>
+          </article>
+          <article class="summary-panel">
+            <span class="summary-label">Due date</span>
+            <strong id="workspaceDueDate">n/a</strong>
+          </article>
+        </section>
+
+        <section class="case-layout">
+          <aside class="panel case-sidebar">
+            <div class="panel-header">
+              <h2>Case Actions</h2>
+            </div>
+            <div class="panel-body stack">
+              <div id="caseDetailsCard"></div>
+
+              <form id="checklistForm" class="stack-form">
+                <h3>Submit Checklist</h3>
+                <label>
+                  Case ID
+                  <input name="caseId" required readonly />
+                </label>
+                <label>
+                  Submitted by
+                  <input name="submittedBy" required placeholder="customer@atlas.com" />
+                </label>
+                <label>
+                  Lanes summary
+                  <textarea name="lanesSummary" required></textarea>
+                </label>
+                <label>
+                  Commodity / handling
+                  <input name="commodityHandling" required />
+                </label>
+                <label>
+                  Pickup / delivery schedule
+                  <input name="pickupDeliverySchedule" required />
+                </label>
+                <label>
+                  Ops contacts
+                  <input name="opsContacts" required />
+                </label>
+                <label>
+                  Billing contacts
+                  <input name="billingContacts" required />
+                </label>
+                <label>
+                  Portal users
+                  <input name="portalUsers" placeholder="atlas.ops, atlas.finance" />
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" name="ediApiNeed" />
+                  <span>EDI/API needed</span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" name="ebillingRequired" checked />
+                  <span>E-billing required</span>
+                </label>
+                <button class="button" type="submit">Submit checklist</button>
+              </form>
+
+              <div class="stack">
+                <button id="approveBtn" class="button button-secondary" disabled>Approve customer pack</button>
+                <p id="approveHint" class="hint-text">Select a case first.</p>
+                <button id="goLiveBtn" class="button button-secondary" disabled>Start go-live monitoring</button>
+                <p id="goLiveHint" class="hint-text">Select a case first.</p>
+              </div>
+
+              <form id="issueForm" class="stack-form">
+                <h3>Log Issue</h3>
+                <label>
+                  Issue type
+                  <select name="type">
+                    <option value="MILESTONES">Milestones</option>
+                    <option value="DOCS">Docs</option>
+                    <option value="BILLING">Billing</option>
+                    <option value="OPS">Ops</option>
+                    <option value="OTHER">Other</option>
+                  </select>
+                </label>
+                <label>
+                  Severity
+                  <select name="severity">
+                    <option value="LOW">Low</option>
+                    <option value="MEDIUM" selected>Medium</option>
+                    <option value="HIGH">High</option>
+                  </select>
+                </label>
+                <label>
+                  Action
+                  <input name="action" placeholder="Mitigation or next step" />
+                </label>
+                <button class="button button-secondary" type="submit" id="issueSubmitBtn">Log issue</button>
+              </form>
+            </div>
+          </aside>
+
+          <section class="panel case-main">
+            <div class="panel-header panel-header-split">
+              <h2>Phases and Tasks</h2>
+              <div class="panel-inline">
+                <label>
+                  Filter tasks
+                  <input id="taskFilterText" placeholder="Task title or owner" />
+                </label>
+                <label>
+                  Status
+                  <select id="taskFilterStatus">
+                    <option value="">All</option>
+                    <option value="NOT_STARTED">NOT_STARTED</option>
+                    <option value="IN_PROGRESS">IN_PROGRESS</option>
+                    <option value="BLOCKED">BLOCKED</option>
+                    <option value="DONE">DONE</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div id="phaseBoard" class="phase-board"></div>
+          </section>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header panel-header-split">
+            <h2>Event History</h2>
+            <div class="panel-inline">
+              <label>
+                Type
+                <input id="eventFilterType" placeholder="Event type" />
+              </label>
+              <label>
+                Detail
+                <input id="eventFilterDetail" placeholder="Event detail" />
+              </label>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="list-table">
+              <thead>
+                <tr>
+                  <th><button class="sort-button" data-table="events" data-column="at">Time</button></th>
+                  <th><button class="sort-button" data-table="events" data-column="type">Event</button></th>
+                  <th><button class="sort-button" data-table="events" data-column="detail">Details</button></th>
+                </tr>
+              </thead>
+              <tbody id="eventList"></tbody>
+            </table>
+          </div>
+        </section>
+        </section>
+
+        <section id="inboxView" class="view hidden">
+        <div class="inbox-layout">
+          <section class="panel">
+            <div class="panel-header panel-header-split">
+              <h2>Inbox Automation</h2>
+              <span id="integrationStatusPill" class="pill pill-neutral">Loading</span>
+            </div>
+            <div class="panel-body stack">
+              <div class="integration-hero">
+                <div>
+                  <p class="eyebrow">App Mode</p>
+                  <h3>Run this as your onboarding console</h3>
+                  <p class="muted">Install the browser app on your desktop, then connect Outlook or Power Automate so new onboarding emails create cases automatically.</p>
+                </div>
+                <div class="integration-actions">
+                  <button id="installAppBtnSecondary" class="button button-secondary hidden" type="button">Install Desktop App</button>
+                  <button id="copyWebhookBtn" class="button" type="button">Copy Webhook URL</button>
+                </div>
+              </div>
+
+              <div class="integration-grid">
+                <article class="integration-card">
+                  <p class="integration-label">Webhook URL</p>
+                  <code id="integrationWebhookUrl">Loading...</code>
+                  <span id="integrationWebhookHint" class="muted">Use this URL in Power Automate HTTP actions.</span>
+                </article>
+                <article class="integration-card">
+                  <p class="integration-label">SharePoint Create URL</p>
+                  <code id="integrationSharepointUrl">Loading...</code>
+                  <span class="muted">Use this when a SharePoint list item should create a new onboarding case.</span>
+                </article>
+                <article class="integration-card">
+                  <p class="integration-label">Shared Secret</p>
+                  <strong id="integrationSecretState">Checking...</strong>
+                  <span class="muted">Set `WEBHOOK_SHARED_SECRET` before exposing the endpoint outside your machine.</span>
+                </article>
+                <article class="integration-card integration-card-wide">
+                  <p class="integration-label">Trigger Source</p>
+                  <strong>Outlook inbox or shared mailbox</strong>
+                  <span class="muted">Recommended first step: Power Automate watches SSC/new customer emails, then posts them here.</span>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Recommended Flow</h2>
+            </div>
+            <div class="panel-body">
+              <ol class="steps-list">
+                <li>Install this site as an app so the team can work from a dedicated onboarding console instead of a browser tab.</li>
+                <li>Host the app on a machine, VM, Docker host, or cloud service so it has a stable URL.</li>
+                <li>In Power Automate, use `When a new email arrives (V3)` for the onboarding mailbox or SSC sender.</li>
+                <li>Add an HTTP `POST` action targeting the webhook URL shown here and send the email `subject`, `body`, `from`, and `receivedAt`.</li>
+                <li>Pass the same shared secret in the `x-webhook-secret` header if protection is enabled.</li>
+                <li>Use the created case inside this app for checklist follow-up, approvals, go-live, and issue tracking.</li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Power Automate Payload</h2>
+            </div>
+            <div class="panel-body stack">
+              <p class="muted">This is the simplest payload shape to send from Outlook automation. The server can also parse direct customer fields if you provide them explicitly.</p>
+              <pre id="integrationPayloadExample" class="code-block"></pre>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>SharePoint Payload</h2>
+            </div>
+            <div class="panel-body stack">
+              <p class="muted">Use this for a SharePoint list or form flow when you want structured fields instead of parsing an email body.</p>
+              <pre id="integrationSharepointPayloadExample" class="code-block"></pre>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Deployment Notes</h2>
+            </div>
+            <div class="panel-body stack">
+              <div class="note-card">
+                <strong>Local pilot</strong>
+                <span>Run `npm start`, install the app from your browser, and use it internally on your machine or office network.</span>
+              </div>
+              <div class="note-card">
+                <strong>Best for Outlook integration</strong>
+                <span>Deploy the app behind a stable HTTPS URL, then let Power Automate post inbound onboarding emails directly to the webhook.</span>
+              </div>
+              <div class="note-card">
+                <strong>Future upgrade path</strong>
+                <span>Once this flow is stable, we can add Microsoft Graph mailbox polling or message enrichment without rewriting the workflow engine.</span>
+              </div>
+            </div>
+          </section>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

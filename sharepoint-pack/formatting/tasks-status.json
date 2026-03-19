@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "div",
+  "style": {
+    "display": "inline-flex",
+    "padding": "4px 10px",
+    "border-radius": "999px",
+    "font-weight": "600",
+    "background-color": "=if(@currentField == 'DONE', '#DFF5E4', if(@currentField == 'IN_PROGRESS', '#FFF3D6', if(@currentField == 'BLOCKED', '#FDE5E8', '#EEF2F7')))",
+    "color": "=if(@currentField == 'DONE', '#156D2A', if(@currentField == 'IN_PROGRESS', '#8A6700', if(@currentField == 'BLOCKED', '#B42331', '#667084')))"
+  },
+  "txtContent": "@currentField"
+}

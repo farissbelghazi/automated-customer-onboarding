@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  onboarding-app:
+    build: .
+    container_name: onboarding-app
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      STORE_BACKEND: sqlite
+      SQLITE_PATH: /app/data/onboarding.db
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: automated-customer-onboarding
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: PORT
+        value: 10000
+      - key: STORE_BACKEND
+        value: postgres
+      - key: PGSSLMODE
+        value: require
+      - key: DATABASE_URL
+        fromDatabase:
+          name: automated-customer-onboarding-db
+          property: connectionString
+      - key: WEBHOOK_SHARED_SECRET
+        sync: false
+
+databases:
+  - name: automated-customer-onboarding-db
+    plan: free
+    region: oregon
+    databaseName: onboarding
+    user: onboarding_user

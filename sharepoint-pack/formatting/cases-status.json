@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "div",
+  "style": {
+    "display": "inline-flex",
+    "padding": "4px 10px",
+    "border-radius": "999px",
+    "font-weight": "600",
+    "background-color": "=if(@currentField == 'GO_LIVE_MONITORING', '#DFF5E4', if(@currentField == 'READY_FOR_GO_LIVE', '#DFF5E4', if(@currentField == 'CUSTOMER_DATA_VERIFICATION', '#FFF3D6', if(@currentField == 'INTERNAL_IMPLEMENTATION', '#FFF3D6', '#EEF2F7'))))",
+    "color": "=if(@currentField == 'GO_LIVE_MONITORING', '#156D2A', if(@currentField == 'READY_FOR_GO_LIVE', '#156D2A', if(@currentField == 'CUSTOMER_DATA_VERIFICATION', '#8A6700', if(@currentField == 'INTERNAL_IMPLEMENTATION', '#8A6700', '#667084'))))"
+  },
+  "txtContent": "@currentField"
+}
