@@ -1,0 +1,12 @@
+# Scallability:
+Idea is to turn the app from a logistics onboarding app into a workflow driver onboarding platform.
+OK
+
+# workflow template-driven:
+This to make sure that we have sub-steps/configurable templates.
+State the onboarding type:
+*logistics customer onboarding
+*SaaS client onboarding
+*vendor onboarding
+*employee onboarding
+*partner onboarding
